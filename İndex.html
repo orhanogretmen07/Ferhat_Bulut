@@ -1,400 +1,699 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Yük. Zir. Müh. Ferhat Bulut | Tarım, Gübre ve Bitki Besleme</title>
-  <meta name="description" content="Yüksek Ziraat Mühendisi Ferhat Bulut - Bitki besleme, organomineral ve kimyevi gübreler, toprak analizi ve profesyonel zirai danışmanlık hizmetleri.">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zir. Yük. Müh. Ferhat Bulut | Gübre ve Danışmanlık</title>
   <style>
     :root {
-      --primary: #1b5e20;
-      --primary-light: #2e7d32;
-      --accent: #f9a825;
-      --bg-light: #f4f7f4;
-      --text-dark: #1f2933;
-      --text-muted: #52606d;
-      --white: #ffffff;
-      --border: #d9e2ec;
+      --bg: #f6f8f5;
+      --surface: #ffffff;
+      --surface-alt: #eef4ec;
+      --text: #18221b;
+      --muted: #5c6b60;
+      --primary: #1b6b38;
+      --primary-dark: #124d27;
+      --primary-soft: #e2f1e7;
+      --border: #d7e2d9;
+      --danger: #b91c1c;
+      --danger-soft: #fee2e2;
+      --radius: 12px;
+      --shadow: 0 8px 24px rgba(20, 40, 25, 0.06);
+      --max-w: 1140px;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      color: var(--text-dark);
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
       line-height: 1.6;
     }
 
-    /* Üst Menü */
-    header {
-      background-color: var(--white);
+    .container { width: 100%; max-width: var(--max-w); margin: 0 auto; padding: 0 18px; }
+    section { padding: 56px 0; border-bottom: 1px solid var(--border); }
+
+    .site-header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      z-index: 100;
     }
-
-    .nav-container {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 1rem 1.5rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 1rem;
+    .header-inner {
+      display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 12px; min-height: 68px; padding: 10px 0;
     }
-
-    .brand {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .brand-title {
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: var(--primary);
-    }
-
-    .brand-subtitle {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      font-weight: 500;
-    }
-
-    nav ul {
-      list-style: none;
-      display: flex;
-      gap: 1.5rem;
-    }
-
-    nav a {
-      text-decoration: none;
-      color: var(--text-dark);
-      font-weight: 500;
-      font-size: 0.95rem;
-      transition: color 0.2s;
-    }
-
-    nav a:hover {
-      color: var(--primary);
-    }
-
-    /* Hero Bölümü */
-    .hero {
-      background: linear-gradient(135deg, #1b5e20 0%, #2e7d32 100%);
-      color: var(--white);
-      padding: 4.5rem 1.5rem;
-      text-align: center;
-    }
-
-    .hero-content {
-      max-width: 800px;
-      margin: 0 auto;
-    }
-
-    .badge {
-      display: inline-block;
-      background-color: rgba(255, 255, 255, 0.15);
-      color: var(--white);
-      padding: 0.35rem 0.9rem;
-      border-radius: 50px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin-bottom: 1.2rem;
-    }
-
-    .hero h1 {
-      font-size: 2.35rem;
-      line-height: 1.25;
-      margin-bottom: 1rem;
-    }
-
-    .hero p {
-      font-size: 1.1rem;
-      opacity: 0.92;
-      margin-bottom: 2rem;
-    }
-
-    .btn-group {
-      display: flex;
-      justify-content: center;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
+    .brand { font-weight: 700; font-size: 1rem; color: var(--primary-dark); }
+    .nav-links { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; list-style: none; }
+    .nav-links a { text-decoration: none; color: var(--text); font-size: 0.92rem; font-weight: 500; }
+    .nav-links a:hover { color: var(--primary); }
 
     .btn {
-      display: inline-block;
-      padding: 0.85rem 1.75rem;
-      border-radius: 6px;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.95rem;
-      transition: transform 0.15s, opacity 0.15s;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 10px 16px; border-radius: 9px; border: 1px solid transparent;
+      font-size: 0.9rem; font-weight: 600; cursor: pointer; text-decoration: none;
+      transition: 0.15s ease;
     }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-outline { background: var(--surface); color: var(--text); border-color: var(--border); }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+    .btn-danger { background: var(--danger-soft); color: var(--danger); border-color: #fecaca; }
+    .btn-sm { padding: 6px 12px; font-size: 0.82rem; }
 
-    .btn:hover {
-      opacity: 0.92;
-      transform: translateY(-1px);
+    .hero {
+      background: linear-gradient(135deg, #ffffff 0%, #eaf4ec 100%);
+      padding: 64px 0; border-bottom: 1px solid var(--border);
     }
+    .badge {
+      display: inline-block; background: var(--primary-soft); color: var(--primary-dark);
+      padding: 5px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; margin-bottom: 14px;
+    }
+    .hero h1 { font-size: clamp(1.75rem, 3.5vw, 2.5rem); line-height: 1.2; margin-bottom: 12px; }
+    .hero p { color: var(--muted); max-width: 680px; margin-bottom: 22px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 
-    .btn-primary {
-      background-color: var(--accent);
-      color: #1a202c;
+    .section-head {
+      display: flex; flex-wrap: wrap; align-items: flex-end;
+      justify-content: space-between; gap: 12px; margin-bottom: 24px;
     }
+    .section-head h2 { font-size: 1.55rem; }
+    .section-head p { color: var(--muted); font-size: 0.94rem; }
 
-    .btn-outline {
-      border: 1.5px solid var(--white);
-      color: var(--white);
-    }
-
-    /* Genel Bölüm Yapısı */
-    section {
-      padding: 4rem 1.5rem;
-    }
-
-    .container {
-      max-width: 1100px;
-      margin: 0 auto;
-    }
-
-    .section-title {
-      text-align: center;
-      margin-bottom: 2.5rem;
-    }
-
-    .section-title h2 {
-      font-size: 1.85rem;
-      color: var(--primary);
-      margin-bottom: 0.5rem;
-    }
-
-    .section-title p {
-      color: var(--text-muted);
-      max-width: 600px;
-      margin: 0 auto;
-    }
-
-    /* Kartlar */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1.5rem;
-    }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
 
     .card {
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 1.75rem;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow);
+    }
+    .product-card { display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+    .product-name { font-size: 1.08rem; font-weight: 700; color: var(--text); }
+    .price-box { background: var(--surface-alt); border-radius: 9px; padding: 10px 12px; }
+    .price-val { font-size: 1.25rem; font-weight: 800; color: var(--primary-dark); }
+    .price-note { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+
+    .toolbar {
+      display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 12px; margin-bottom: 20px;
+    }
+    .search-input { max-width: 340px; }
+
+    label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 5px; }
+    input, textarea {
+      width: 100%; padding: 10px 12px; border: 1px solid var(--border);
+      border-radius: 9px; font-family: inherit; font-size: 0.92rem;
+      background: var(--surface); color: var(--text);
+    }
+    input:focus, textarea:focus {
+      outline: none; border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(27, 107, 56, 0.12);
+    }
+    .form-group { margin-bottom: 14px; }
+
+    .notice {
+      margin-top: 14px; padding: 12px 14px; border-radius: 9px;
+      background: var(--primary-soft); color: var(--primary-dark);
+      font-size: 0.9rem; font-weight: 600;
     }
 
-    .card h3 {
-      color: var(--primary);
-      margin-bottom: 0.65rem;
-      font-size: 1.15rem;
+    .admin-box {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow);
+    }
+    .admin-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .admin-row {
+      display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 12px; padding: 12px 14px;
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 9px; margin-bottom: 10px;
+    }
+    .inline-edit { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .inline-edit input { width: auto; min-width: 140px; padding: 7px 10px; }
+    .help-text { font-size: 0.82rem; color: var(--muted); margin-top: 6px; }
+    .hidden { display: none !important; }
+
+    .site-footer {
+      background: var(--surface); padding: 28px 0;
+      color: var(--muted); font-size: 0.9rem;
     }
 
-    .card p {
-      color: var(--text-muted);
-      font-size: 0.95rem;
-    }
-
-    /* Hakkımızda / Uzmanlık */
-    .about-section {
-      background-color: var(--bg-light);
-    }
-
-    .about-box {
-      background: var(--white);
-      border-left: 5px solid var(--primary);
-      padding: 2rem;
-      border-radius: 8px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-    }
-
-    .about-box h3 {
-      font-size: 1.35rem;
-      margin-bottom: 0.75rem;
-      color: var(--text-dark);
-    }
-
-    .about-box p {
-      color: var(--text-muted);
-      margin-bottom: 1rem;
-    }
-
-    .about-list {
-      list-style: none;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 0.75rem;
-      margin-top: 1rem;
-    }
-
-    .about-list li {
-      font-weight: 500;
-      color: var(--primary);
-    }
-
-    /* İletişim */
-    .contact-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1.5rem;
-    }
-
-    .contact-item {
-      background: var(--bg-light);
-      padding: 1.5rem;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-    }
-
-    .contact-item strong {
-      display: block;
-      color: var(--primary);
-      margin-bottom: 0.4rem;
-      font-size: 1.05rem;
-    }
-
-    .contact-item a {
-      color: var(--text-dark);
-      text-decoration: none;
-      font-weight: 500;
-    }
-
-    .contact-item a:hover {
-      text-decoration: underline;
-    }
-
-    /* Alt Bilgi */
-    footer {
-      background-color: #162218;
-      color: #cbd5e0;
-      text-align: center;
-      padding: 2rem 1.5rem;
-      font-size: 0.9rem;
-    }
-
+    @media (max-width: 860px) { .grid-3 { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 640px) {
-      .hero h1 {
-        font-size: 1.8rem;
-      }
-      nav ul {
-        gap: 1rem;
-      }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .search-input { max-width: 100%; }
     }
   </style>
 </head>
 <body>
 
-  <header>
-    <div class="nav-container">
-      <div class="brand">
-        <span class="brand-title">Ferhat Bulut Tarım</span>
-        <span class="brand-subtitle">Yüksek Ziraat Mühendisi</span>
-      </div>
-      <nav>
-        <ul>
-          <li><a href="#urunler">Ürün Grupları</a></li>
-          <li><a href="#danismanlik">Mühendislik & Danışmanlık</a></li>
-          <li><a href="#iletisim">İletişim</a></li>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand" id="brandText">Ferhat Bulut | Ziraat Yüksek Mühendisi</div>
+      <nav aria-label="Ana Menü">
+        <ul class="nav-links">
+          <li><a href="#products">Gübreler</a></li>
+          <li><a href="#services">Danışmanlık</a></li>
+          <li><a href="#contact">Randevu</a></li>
+          <li><a href="#admin" class="btn btn-outline btn-sm">Yönetim Paneli</a></li>
         </ul>
       </nav>
     </div>
   </header>
 
   <section class="hero">
-    <div class="hero-content">
-      <span class="badge">Bilimsel Tarım & Doğru Bitki Besleme</span>
-      <h1>Toprağınızın İhtiyacına Uygun Gübre ve Zirai Çözümler</h1>
-      <p>Yüksek Ziraat Mühendisi Ferhat Bulut güvencesiyle; yüksek verim, kaliteli ürün ve sürdürülebilir toprak sağlığı için doğru gübreleme programları.</p>
-      <div class="btn-group">
-        <a href="#iletisim" class="btn btn-primary">İletişime Geç / Konum Al</a>
-        <a href="#urunler" class="btn btn-outline">Ürün Gruplarını İncele</a>
-      </div>
-    </div>
-  </section>
-
-  <section id="urunler">
     <div class="container">
-      <div class="section-title">
-        <h2>Ürün Gruplarımız</h2>
-        <p>Tarla bitkileri, sebzecilik ve meyvecilik için ruhsatlı ve yüksek saflıkta bitki besleme ürünleri.</p>
-      </div>
-      <div class="grid">
-        <div class="card">
-          <h3>Taban ve Üst Gübreler</h3>
-          <p>DAP, 20.20.0, 15.15.15, Üre, Amonyum Sülfat ve Nitratlı gübre çeşitleriyle bitkinin gelişim dönemine uygun temel besleme.</p>
-        </div>
-        <div class="card">
-          <h3>Damlama ve Yaprak Gübreleri</h3>
-          <p>Suda %100 çözünebilen NPK formülasyonları, kalsiyum, potasyum ve magnezyum ağırlıklı özel damlama gübreleri.</p>
-        </div>
-        <div class="card">
-          <h3>Organomineral ve Organik Gübreler</h3>
-          <p>Toprak organik maddesini artıran hümik-fülvik asitler, Leonardit kaynaklı düzenleyiciler ve organomineral çözümler.</p>
-        </div>
-        <div class="card">
-          <h3>İz Element ve Şelatlı Ürünler</h3>
-          <p>Demir (Fe), Çinko (Zn), Bor (B), Mangan (Mn) eksikliklerini hızla gideren EDTA ve EDDHA şelatlı mikro elementler.</p>
-        </div>
+      <span class="badge">Gübre Dükkanı &amp; Tarımsal Danışmanlık</span>
+      <h1>Bilinçli Gübreleme, KDV Dahil Net Fiyatlar</h1>
+      <p>Ziraat Yüksek Mühendisi Ferhat Bulut danışmanlığında saha gübreleme desteği ve güncel gübre ürün listemiz.</p>
+      <div class="hero-actions">
+        <a href="#products" class="btn btn-primary">Gübre Listesini Gör</a>
+        <a href="#contact" class="btn btn-outline">Danışmanlık Randevusu Al</a>
       </div>
     </div>
   </section>
 
-  <section id="danismanlik" class="about-section">
+  <section id="products">
     <div class="container">
-      <div class="section-title">
-        <h2>Neden Mühendis Kontrolünde Gübreleme?</h2>
-        <p>Gereksiz maliyetleri önlemek ve topraktan en yüksek verimi almak için bilimsel yaklaşım.</p>
+      <div class="section-head">
+        <div>
+          <h2>Gübre Ürünlerimiz</h2>
+          <p>Fiyatlar KDV dahildir. Yönetim panelinden yeni ürünler ekleyip güncelleyebilirsiniz.</p>
+        </div>
+        <span class="badge" id="productCountBadge">1 Ürün</span>
       </div>
-      <div class="about-box">
-        <h3>Yüksek Ziraat Mühendisi Ferhat Bulut</h3>
-        <p>Her arazinin toprak yapısı, pH değeri ve bitki deseni farklıdır. Dükkanımızda yalnızca ürün satışı değil; arazi gözlemi, toprak ve yaprak analizi yorumlama ve bitkinin fenolojik dönemine özel reçetelendirme hizmeti sunuyoruz.</p>
-        <ul class="about-list">
-          <li>✓ Toprak Analizine Dayalı Gübreleme Programı</li>
-          <li>✓ Sera ve Açık Alan Bitki Besleme Takibi</li>
-          <li>✓ Meyve Bahçelerinde Verim ve Kalite Artışı</li>
-          <li>✓ Sulama Suyu Kalitesine Uygun Ürün Seçimi</li>
-        </ul>
+
+      <div class="toolbar">
+        <input type="search" id="searchInput" class="search-input" placeholder="Gübre adına göre ara..." />
       </div>
+
+      <div class="grid-3" id="productsGrid"></div>
     </div>
   </section>
 
-  <section id="iletisim">
+  <section id="services">
     <div class="container">
-      <div class="section-title">
-        <h2>İletişim ve Mağaza Bilgileri</h2>
-        <p>Ürün stok durumu, fiyat bilgisi ve teknik danışmanlık için doğrudan ulaşabilirsiniz.</p>
+      <div class="section-head">
+        <div>
+          <h2>Danışmanlık Hizmetleri</h2>
+          <p>Üreticiye özel saha ve besleme çözümleri.</p>
+        </div>
       </div>
-      <div class="contact-grid">
-        <div class="contact-item">
-          <strong>Yetkili</strong>
-          <span>Yük. Ziraat Mühendisi Ferhat Bulut</span>
+      <div class="grid-3">
+        <article class="card">
+          <h3>Toprak &amp; Yaprak Analizi Yorumlama</h3>
+          <p style="color:var(--muted); margin-top:6px;">Analiz sonuçlarına göre bitki besin dengesinin planlanması.</p>
+        </article>
+        <article class="card">
+          <h3>Arazi ve Sera Saha Kontrolü</h3>
+          <p style="color:var(--muted); margin-top:6px;">Gelişim dönemlerinde yerinde gözlem ve uygulama önerileri.</p>
+        </article>
+        <article class="card">
+          <h3>Gübreleme Programı Hazırlama</h3>
+          <p style="color:var(--muted); margin-top:6px;">Bitki ve sezon ihtiyacına göre dengeli besleme planı.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>İletişim ve Randevu Talebi</h2>
+          <p>Danışmanlık veya ürün talebi için form bırakabilirsiniz.</p>
         </div>
-        <div class="contact-item">
-          <strong>Telefon & WhatsApp</strong>
-          <a href="tel:+905000000000">+90 (5XX) XXX XX XX</a>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Dükkan İletişim Bilgileri</h3>
+          <p id="infoAddress" style="color:var(--muted); margin-top:10px;"></p>
+          <p id="infoPhone" style="color:var(--muted); margin-top:6px;"></p>
+          <p id="infoHours" style="color:var(--muted); margin-top:6px;"></p>
         </div>
-        <div class="contact-item">
-          <strong>Adres</strong>
-          <span>[İlçe / Mahalle / Cadde Bilgisi Buraya Yazılacak]</span>
+
+        <div class="card">
+          <h3>Randevu Formu</h3>
+          <form id="appointmentForm" style="margin-top:10px;">
+            <div class="form-group">
+              <label for="reqName">Ad Soyad</label>
+              <input type="text" id="reqName" required placeholder="Adınız Soyadınız" />
+            </div>
+            <div class="form-group">
+              <label for="reqPhone">Telefon</label>
+              <input type="tel" id="reqPhone" required placeholder="05xx xxx xx xx" />
+            </div>
+            <div class="form-group">
+              <label for="reqTopic">Konu / Ürün</label>
+              <input type="text" id="reqTopic" required placeholder="Örn: Toprak analizi veya gübre bilgisi" />
+            </div>
+            <button type="submit" class="btn btn-primary">Randevu Talebi Gönder</button>
+          </form>
+          <div id="reqResult" class="notice hidden"></div>
         </div>
       </div>
     </div>
   </section>
 
-  <footer>
-    <p>&copy; 2026 Ferhat Bulut Tarım & Gübre Bayii. Tüm hakları saklıdır.</p>
+  <section id="admin">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Yönetim Paneli</h2>
+          <p>Gübreleri tekli veya 50 adet toplu olarak (KDV dahil tek fiyat) girin ve yönetin.</p>
+        </div>
+      </div>
+
+      <div class="admin-box">
+        <div id="loginView">
+          <div class="form-group" style="max-width:340px;">
+            <label for="passInput">Yönetici Şifresi (Varsayılan: 1234)</label>
+            <input type="password" id="passInput" placeholder="1234" />
+          </div>
+          <button type="button" id="loginBtn" class="btn btn-primary btn-sm">Giriş Yap</button>
+          <button type="button" id="quickLoginBtn" class="btn btn-outline btn-sm">Hızlı Giriş</button>
+        </div>
+
+        <div id="panelView" class="hidden">
+          <div class="admin-tabs">
+            <button type="button" class="btn btn-primary btn-sm" data-tab="tabAdd">Gübre Ekle (Tekli / Toplu)</button>
+            <button type="button" class="btn btn-outline btn-sm" data-tab="tabManage">Gübre Listesi &amp; Düzenle</button>
+            <button type="button" class="btn btn-outline btn-sm" data-tab="tabAppointments">Randevular</button>
+            <button type="button" class="btn btn-outline btn-sm" data-tab="tabBackup">Yedek / İletişim</button>
+            <button type="button" id="logoutBtn" class="btn btn-outline btn-sm">Çıkış</button>
+          </div>
+
+          <div id="tabAdd">
+            <div class="grid-2">
+              <form id="singleProductForm" class="card" style="box-shadow:none;">
+                <h3>Tek Gübre Ekle</h3>
+                <div class="form-group" style="margin-top:12px;">
+                  <label for="pName">Gübre Adı</label>
+                  <input type="text" id="pName" required placeholder="Örn: Üre %46" />
+                </div>
+                <div class="form-group">
+                  <label for="pPrice">Fiyat (KDV Dahil - ₺)</label>
+                  <input type="number" id="pPrice" required min="0" step="0.01" placeholder="Örn: 850" />
+                </div>
+                <button type="submit" class="btn btn-primary btn-sm">Ürünü Ekle</button>
+              </form>
+
+              <form id="bulkProductForm" class="card" style="box-shadow:none;">
+                <h3>Toplu Gübre Ekle (50+ Ürün İçin)</h3>
+                <div class="form-group" style="margin-top:12px;">
+                  <label for="bulkLines">Her Satıra: Gübre Adı ; KDV Dahil Fiyat</label>
+                  <textarea id="bulkLines" rows="7" placeholder="NPK 20-20-0 ; 920&#10;Potasyum Nitrat ; 1450&#10;Çinko Sülfat ; 640"></textarea>
+                  <p class="help-text">Ayraç olarak noktalı virgül (;), virgül (,) veya dik çizgi (|) kullanabilirsiniz.</p>
+                </div>
+                <button type="submit" class="btn btn-primary btn-sm">Toplu Listeyi Aktar</button>
+              </form>
+            </div>
+          </div>
+
+          <div id="tabManage" class="hidden">
+            <div id="manageList"></div>
+          </div>
+
+          <div id="tabAppointments" class="hidden">
+            <div id="appointmentsList"></div>
+          </div>
+
+          <div id="tabBackup" class="hidden">
+            <div class="grid-2">
+              <form id="contactSettingsForm" class="card" style="box-shadow:none;">
+                <h3>Dükkan İletişim Bilgileri</h3>
+                <div class="form-group" style="margin-top:12px;">
+                  <label for="setBrand">Ünvan / Başlık</label>
+                  <input type="text" id="setBrand" required />
+                </div>
+                <div class="form-group">
+                  <label for="setAddress">Adres</label>
+                  <input type="text" id="setAddress" required />
+                </div>
+                <div class="form-group">
+                  <label for="setPhone">Telefon</label>
+                  <input type="text" id="setPhone" required />
+                </div>
+                <div class="form-group">
+                  <label for="setHours">Çalışma Saatleri</label>
+                  <input type="text" id="setHours" required />
+                </div>
+                <button type="submit" class="btn btn-primary btn-sm">Bilgileri Kaydet</button>
+              </form>
+
+              <div class="card" style="box-shadow:none;">
+                <h3>Veri Yedekleme (JSON)</h3>
+                <p class="help-text" style="margin:10px 0 14px;">Gübre listenizi bilgisayarınıza yedekleyebilir veya daha önce kaydettiğiniz JSON dosyasını geri yükleyebilirsiniz.</p>
+                <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+                  <button type="button" id="exportBtn" class="btn btn-outline btn-sm">JSON İndir</button>
+                  <label class="btn btn-outline btn-sm" style="margin:0;">
+                    JSON Yükle
+                    <input type="file" id="importFile" accept=".json,application/json" class="hidden" />
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p id="footerText">Ferhat Bulut — Ziraat Yüksek Mühendisi | Gübre ve Tarımsal Danışmanlık</p>
+    </div>
   </footer>
 
+  <script>
+    const STORAGE_KEY = "ferhat_bulut_gubre_v1";
+
+    const initialData = {
+      brand: "Ferhat Bulut | Ziraat Yüksek Mühendisi",
+      address: "Cumhuriyet Mah. Tarım Cad. No: 12, Korkuteli / Antalya",
+      phone: "0 (5xx) xxx xx xx",
+      hours: "Pazartesi - Cumartesi: 08:00 - 18:30",
+      products: [
+        { id: "p-1", name: "NPK 15-15-15 Kompoze Gübre", price: 950 }
+      ],
+      appointments: []
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(initialData));
+          return JSON.parse(JSON.stringify(initialData));
+        }
+        const parsed = JSON.parse(raw);
+        return {
+          brand: parsed.brand || initialData.brand,
+          address: parsed.address || initialData.address,
+          phone: parsed.phone || initialData.phone,
+          hours: parsed.hours || initialData.hours,
+          products: Array.isArray(parsed.products) ? parsed.products : [],
+          appointments: Array.isArray(parsed.appointments) ? parsed.appointments : []
+        };
+      } catch (_) {
+        return JSON.parse(JSON.stringify(initialData));
+      }
+    }
+
+    let state = loadState();
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function formatTL(val) {
+      const num = Number(val) || 0;
+      return num.toLocaleString("tr-TR", { minimumFractionDigits: 0, maximumFractionDigits: 2 }) + " ₺";
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderProducts() {
+      const query = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+      const grid = document.getElementById("productsGrid");
+      const badge = document.getElementById("productCountBadge");
+
+      const filtered = state.products.filter(p => p.name.toLowerCase().includes(query));
+      badge.textContent = filtered.length + " Ürün";
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="card"><p style="color:var(--muted);">Gösterilecek gübre bulunamadı. Yönetim panelinden ürün ekleyebilirsiniz.</p></div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => `
+        <article class="card product-card">
+          <div class="product-name">${escapeHtml(p.name)}</div>
+          <div class="price-box">
+            <div class="price-val">${formatTL(p.price)}</div>
+            <div class="price-note">KDV Dahil</div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function renderManageList() {
+      const box = document.getElementById("manageList");
+      if (!state.products.length) {
+        box.innerHTML = `<p style="color:var(--muted);">Henüz kayıtlı gübre yok.</p>`;
+        return;
+      }
+
+      box.innerHTML = state.products.map(p => `
+        <div class="admin-row">
+          <div class="inline-edit">
+            <input type="text" id="edit-name-${p.id}" value="${escapeHtml(p.name)}" aria-label="Gübre adı" />
+            <input type="number" id="edit-price-${p.id}" value="${Number(p.price) || 0}" min="0" step="0.01" aria-label="KDV dahil fiyat" />
+            <span class="price-note">KDV Dahil</span>
+          </div>
+          <div class="inline-edit">
+            <button type="button" class="btn btn-primary btn-sm" onclick="updateProduct('${p.id}')">Kaydet</button>
+            <button type="button" class="btn btn-danger btn-sm" onclick="deleteProduct('${p.id}')">Sil</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderAppointments() {
+      const box = document.getElementById("appointmentsList");
+      if (!state.appointments.length) {
+        box.innerHTML = `<p style="color:var(--muted);">Henüz randevu talebi bulunmuyor.</p>`;
+        return;
+      }
+
+      box.innerHTML = state.appointments.map(a => `
+        <div class="admin-row">
+          <div>
+            <strong>${escapeHtml(a.name)}</strong> — ${escapeHtml(a.phone)}
+            <div class="help-text">Konu: ${escapeHtml(a.topic)} | Tarih: ${escapeHtml(a.date)}</div>
+          </div>
+          <button type="button" class="btn btn-danger btn-sm" onclick="deleteAppointment('${a.id}')">Kaldır</button>
+        </div>
+      `).join("");
+    }
+
+    function renderInfoAndSettings() {
+      document.getElementById("brandText").textContent = state.brand;
+      document.getElementById("footerText").textContent = state.brand + " — Gübre ve Tarımsal Danışmanlık";
+      document.getElementById("infoAddress").textContent = "Adres: " + state.address;
+      document.getElementById("infoPhone").textContent = "Telefon: " + state.phone;
+      document.getElementById("infoHours").textContent = "Çalışma Saatleri: " + state.hours;
+
+      document.getElementById("setBrand").value = state.brand;
+      document.getElementById("setAddress").value = state.address;
+      document.getElementById("setPhone").value = state.phone;
+      document.getElementById("setHours").value = state.hours;
+    }
+
+    function renderAll() {
+      renderInfoAndSettings();
+      renderProducts();
+      renderManageList();
+      renderAppointments();
+    }
+
+    window.updateProduct = function(id) {
+      const nameVal = (document.getElementById("edit-name-" + id).value || "").trim();
+      const priceVal = parseFloat(document.getElementById("edit-price-" + id).value);
+      if (!nameVal || isNaN(priceVal) || priceVal < 0) return;
+
+      const idx = state.products.findIndex(item => item.id === id);
+      if (idx > -1) {
+        state.products[idx].name = nameVal;
+        state.products[idx].price = priceVal;
+        saveState();
+        renderProducts();
+        renderManageList();
+      }
+    };
+
+    window.deleteProduct = function(id) {
+      state.products = state.products.filter(item => item.id !== id);
+      saveState();
+      renderProducts();
+      renderManageList();
+    };
+
+    window.deleteAppointment = function(id) {
+      state.appointments = state.appointments.filter(item => item.id !== id);
+      saveState();
+      renderAppointments();
+    };
+
+    document.getElementById("searchInput").addEventListener("input", renderProducts);
+
+    document.getElementById("singleProductForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("pName").value.trim();
+      const price = parseFloat(document.getElementById("pPrice").value);
+      if (!name || isNaN(price) || price < 0) return;
+
+      state.products.unshift({
+        id: "p-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6),
+        name,
+        price
+      });
+      saveState();
+      renderProducts();
+      renderManageList();
+      e.target.reset();
+    });
+
+    document.getElementById("bulkProductForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const lines = document.getElementById("bulkLines").value.split(/\r?\n/);
+      let added = 0;
+
+      lines.forEach(line => {
+        const cleanLine = line.trim();
+        if (!cleanLine) return;
+        const parts = cleanLine.split(/[;|,]/);
+        if (parts.length < 2) return;
+
+        const priceRaw = parts.pop().trim().replace(/₺/g, "").replace(",", ".");
+        const name = parts.join(" ").trim();
+        const price = parseFloat(priceRaw);
+
+        if (name && !isNaN(price) && price >= 0) {
+          state.products.push({
+            id: "p-" + Date.now() + "-" + Math.random().toString(36).slice(2, 7),
+            name,
+            price
+          });
+          added++;
+        }
+      });
+
+      if (added > 0) {
+        saveState();
+        renderProducts();
+        renderManageList();
+        document.getElementById("bulkLines").value = "";
+        alert(added + " adet gübre KDV dahil fiyatlarıyla listeye eklendi.");
+      } else {
+        alert("Geçerli satır bulunamadı. Örnek: Üre %46 ; 850");
+      }
+    });
+
+    document.getElementById("appointmentForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("reqName").value.trim();
+      const phone = document.getElementById("reqPhone").value.trim();
+      const topic = document.getElementById("reqTopic").value.trim();
+      if (!name || !phone || !topic) return;
+
+      state.appointments.unshift({
+        id: "a-" + Date.now(),
+        name,
+        phone,
+        topic,
+        date: new Date().toLocaleDateString("tr-TR")
+      });
+      saveState();
+      renderAppointments();
+      e.target.reset();
+
+      const res = document.getElementById("reqResult");
+      res.classList.remove("hidden");
+      res.textContent = "Talebiniz alındı. Kısa süre içinde sizinle iletişime geçilecektir.";
+    });
+
+    function unlockPanel() {
+      document.getElementById("loginView").classList.add("hidden");
+      document.getElementById("panelView").classList.remove("hidden");
+    }
+
+    document.getElementById("loginBtn").addEventListener("click", () => {
+      if (document.getElementById("passInput").value === "1234") {
+        unlockPanel();
+      } else {
+        alert("Şifre hatalı (Varsayılan: 1234).");
+      }
+    });
+
+    document.getElementById("quickLoginBtn").addEventListener("click", unlockPanel);
+
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      document.getElementById("panelView").classList.add("hidden");
+      document.getElementById("loginView").classList.remove("hidden");
+      document.getElementById("passInput").value = "";
+    });
+
+    document.querySelectorAll("[data-tab]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.tab;
+        ["tabAdd", "tabManage", "tabAppointments", "tabBackup"].forEach(id => {
+          document.getElementById(id).classList.toggle("hidden", id !== target);
+        });
+        document.querySelectorAll("[data-tab]").forEach(b => {
+          b.className = b.dataset.tab === target ? "btn btn-primary btn-sm" : "btn btn-outline btn-sm";
+        });
+      });
+    });
+
+    document.getElementById("contactSettingsForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      state.brand = document.getElementById("setBrand").value.trim();
+      state.address = document.getElementById("setAddress").value.trim();
+      state.phone = document.getElementById("setPhone").value.trim();
+      state.hours = document.getElementById("setHours").value.trim();
+      saveState();
+      renderInfoAndSettings();
+      alert("İletişim bilgileri güncellendi.");
+    });
+
+    document.getElementById("exportBtn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "ferhat-bulut-gubre-yedek.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById("importFile").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const imported = JSON.parse(reader.result);
+          if (Array.isArray(imported.products)) {
+            state = {
+              brand: imported.brand || state.brand,
+              address: imported.address || state.address,
+              phone: imported.phone || state.phone,
+              hours: imported.hours || state.hours,
+              products: imported.products,
+              appointments: Array.isArray(imported.appointments) ? imported.appointments : state.appointments
+            };
+            saveState();
+            renderAll();
+            alert("Yedek başarıyla geri yüklendi.");
+          }
+        } catch (_) {
+          alert("Geçersiz JSON dosyası.");
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = "";
+    });
+
+    renderAll();
+  </script>
 </body>
 </html>
